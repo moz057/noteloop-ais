@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn lecture notes into practice quizzes and review your answers.">
+  <title>Noteloop · Study quiz builder</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/" aria-label="Noteloop home"><span class="mark" aria-hidden="true"></span>Noteloop</a>
+      <span class="goal">SDG 4 <span aria-hidden="true">/</span> Quality Education</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Put your notes<br class="desktop-break"> to the test.</h1>
+      <p>Turn your lecture notes into five practice questions and see the reasoning behind each answer.</p>
+    </section>
+    <div class="workspace">
+      <section class="desk" aria-label="Practice workspace">
+        <form id="builder">
+          <div class="desk-heading">
+            <label for="notes">Lecture notes</label>
+            <span id="count">0 / 8,000</span>
+          </div>
+          <textarea id="notes" rows="8" maxlength="8000" aria-describedby="notes-hint" placeholder="Paste a section of your notes here…"></textarea>
+          <p class="hint" id="notes-hint">Use 80–8,000 characters from one topic.</p>
+          <p id="setup" class="hint" hidden>Custom quizzes are unavailable until Gemini is configured. You can try the sample quiz now.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button class="primary" id="generate" type="submit">Generate quiz</button>
+          </div>
+        </form>
+        <section id="quiz-panel" aria-label="Quiz" hidden></section>
+      </section>
+      <aside class="side" aria-labelledby="sample-title">
+        <div class="paper" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <h2 id="sample-title">Try a sample quiz</h2>
+        <p>Practice Newton’s laws of motion with five ready-made questions.</p>
+        <button class="secondary" id="sample" type="button">Start sample quiz</button>
+        <button class="text-button" id="sample-notes" type="button">Use sample notes</button>
+      </aside>
+    </div>
+    <footer><span>Noteloop</span><span>AI-generated quizzes can contain mistakes. Check answers against your notes.</span></footer>
+  </main>
+</body>
+</html>
