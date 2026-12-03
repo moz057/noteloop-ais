@@ -1,13 +1,9 @@
-import { sampleNotes } from './sample.js';
-
 const form = document.querySelector('#builder');
 const notes = document.querySelector('#notes');
 const count = document.querySelector('#count');
 const errorBox = document.querySelector('#error');
 const setup = document.querySelector('#setup');
 const panel = document.querySelector('#quiz-panel');
-const sampleButton = document.querySelector('#sample');
-const sampleNotesButton = document.querySelector('#sample-notes');
 let currentRequest;
 
 function element(tag, content, className) {
@@ -42,10 +38,10 @@ function showBuilder(message = '') {
   notes.focus();
 }
 
-function runQuiz(quiz, source) {
+function runQuiz(quiz) {
   const answers = [];
   let position = 0;
-  const sourceLabel = source === 'sample' ? 'Sample quiz' : 'Gemini-generated quiz';
+  const sourceLabel = 'Gemini-generated quiz';
 
   function review() {
     const score = answers.filter((answer, index) => answer === quiz.questions[index].answerIndex).length;
@@ -61,7 +57,13 @@ function runQuiz(quiz, source) {
       item.append(element('p', question.explanation));
       list.append(item);
     });
-    showPanel(element('p', sourceLabel, 'quiz-meta'), element('h2', 'You scored ' + score + ' out of ' + quiz.questions.length), list, button('Create another quiz', () => showBuilder(), 'primary'));
+    const actions = element('div', '', 'actions');
+    actions.append(
+      button('Replay quiz', () => runQuiz(quiz), 'primary'),
+      button('Create another quiz', () => showBuilder()),
+    );
+    showPanel(element('p', sourceLabel, 'quiz-meta'),
+      element('h2', 'You scored ' + score + ' out of ' + quiz.questions.length), actions, list);
   }
 
   function questionPage() {
@@ -105,23 +107,21 @@ function runQuiz(quiz, source) {
   questionPage();
 }
 
-async function requestQuiz(sample) {
+async function requestQuiz() {
   if (currentRequest) return;
-  if (!sample && notes.value.trim().length < 80) {
+  if (notes.value.trim().length < 80) {
     showBuilder('Add at least 80 characters of lecture notes to generate a quiz.');
     return;
   }
   const controller = new AbortController();
   currentRequest = controller;
-  sampleButton.disabled = true;
-  sampleNotesButton.disabled = true;
-  const status = element('span', sample ? 'Preparing the sample questions…' : 'Waiting for Gemini…');
+  const status = element('span', 'Waiting for Gemini…');
   const loading = element('div', '', 'loading');
   loading.setAttribute('role', 'status');
   const spinner = element('span', '', 'spinner');
   spinner.setAttribute('aria-hidden', 'true');
   loading.append(spinner, status);
-  showPanel(element('h2', sample ? 'Opening the sample quiz' : 'Generating your quiz'), loading,
+  showPanel(element('h2', 'Generating your quiz'), loading,
     button('Cancel', () => {
       controller.abort();
       showBuilder();
@@ -130,7 +130,7 @@ async function requestQuiz(sample) {
     const response = await fetch('/api/quiz', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(sample ? { sample: true } : { notes: notes.value }),
+      body: JSON.stringify({ notes: notes.value }),
       signal: controller.signal,
     });
     if (!response.ok) throw new Error((await response.json()).message);
@@ -161,15 +161,13 @@ async function requestQuiz(sample) {
     }
     if (!result) throw new Error('The connection ended early. Try generating again.');
     if (result.type !== 'quiz') throw new Error(result.message);
-    runQuiz(result.quiz, sample ? 'sample' : 'gemini');
+    runQuiz(result.quiz);
   } catch (error) {
     if (!controller.signal.aborted) {
       showBuilder(error instanceof TypeError ? 'Could not reach the quiz server. Try again.' : error.message);
     }
   } finally {
     currentRequest = undefined;
-    sampleButton.disabled = false;
-    sampleNotesButton.disabled = false;
   }
 }
 
@@ -179,15 +177,7 @@ notes.addEventListener('input', () => {
 });
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  void requestQuiz(false);
-});
-sampleButton.addEventListener('click', () => void requestQuiz(true));
-sampleNotesButton.addEventListener('click', () => {
-  if (notes.value.trim() && notes.value !== sampleNotes &&
-      !window.confirm('Replace your current notes with the Newton’s laws sample?')) return;
-  notes.value = sampleNotes;
-  notes.dispatchEvent(new Event('input'));
-  showBuilder();
+  void requestQuiz();
 });
 fetch('/api/status').then((response) => response.json()).then(({ configured }) => {
   setup.hidden = configured;

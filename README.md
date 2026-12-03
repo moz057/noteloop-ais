@@ -12,7 +12,7 @@ Use Node.js 22 or newer. Run this from the project folder in PowerShell:
 npm.cmd start
 ```
 
-Open [Noteloop on your computer](http://127.0.0.1:3000). **Start sample quiz** runs the built-in Newton’s laws quiz without an API key. **Use sample notes** fills the editor so you can test a real Gemini request with known input.
+Open [Noteloop on your computer](http://127.0.0.1:3000). Paste your lecture notes and select **Generate quiz**. You can copy the Newton’s laws notes from the request example below for a demo. After scoring, **Replay quiz** starts a fresh attempt with the same questions and does not call Gemini again.
 
 For live generation, create a key on the [Google AI Studio API keys page](https://aistudio.google.com/apikey). Make a local copy of the environment template:
 
@@ -49,7 +49,7 @@ For Phase 2, paste this into the prompt input after configuring system instructi
 }
 ```
 
-A valid result has `status: "ok"` and five distinct questions. Each question has four options, an answer index from zero to three, and an explanation. Try a second run with an unrelated request or insufficient material and check for `status: "needs_notes"`. The hand-authored sample quiz skips the Gemini API call.
+A valid result has `status: "ok"` and five distinct questions. Each question has four options, an answer index from zero to three, and an explanation. Try a second run with an unrelated request or insufficient material and check for `status: "needs_notes"`.
 
 Record the exact prompts and real outcomes as you work:
 

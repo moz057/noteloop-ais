@@ -7,7 +7,6 @@ const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/styles.css', ['styles.css', 'text/css']],
   ['/app.js', ['app.js', 'text/javascript']],
-  ['/sample.js', ['sample.js', 'text/javascript']],
 ]);
 
 createServer(async (request, response) => {

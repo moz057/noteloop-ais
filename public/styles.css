@@ -7,7 +7,6 @@
   --line: #dcd7e2;
   --accent: #4b3293;
   --accent-hover: #382476;
-  --lavender: #ece6fa;
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -18,6 +17,7 @@ body { margin: 0; }
 ::selection { background: #dcd0ff; color: var(--ink); }
 :focus-visible { outline: 3px solid #6a49c4; outline-offset: 4px; }
 .shell { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+.study { max-width: 760px; }
 .top { border-bottom: 1px solid var(--line); }
 .top-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font-size: 1.22rem; font-weight: 750; letter-spacing: -.025em; }
@@ -31,11 +31,9 @@ body { margin: 0; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-family: Georgia, serif; font-size: clamp(3rem, 7vw, 5.25rem); font-weight: 500; line-height: .99; letter-spacing: -.04em; }
 .intro p { color: var(--muted); max-width: 48ch; margin-top: 20px; font-size: 1.08rem; line-height: 1.55; }
-.workspace { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(245px, 1fr); gap: 22px; align-items: start; }
-.desk, .side { border-radius: 14px; padding: 26px; }
-.desk { background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.desk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
 .desk-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-.desk-heading label, .desk h2, .side h2 { font-size: 1.26rem; font-weight: 700; letter-spacing: -.025em; }
+.desk-heading label, .desk h2 { font-size: 1.26rem; font-weight: 700; letter-spacing: -.025em; }
 #count { color: var(--muted); font-size: .875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 textarea { display: block; width: 100%; resize: vertical; min-height: 155px; padding: 15px; border: 1px solid #a9a2b8; border-radius: 9px; background: #fcfbfd; color: var(--ink); font: inherit; line-height: 1.55; caret-color: var(--accent); }
 textarea::placeholder { color: #686177; }
@@ -48,12 +46,6 @@ button:disabled { opacity: .55; cursor: default; }
 .primary:hover:not(:disabled) { background: var(--accent-hover); }
 .secondary { background: transparent; color: var(--accent); border-color: #8d7ab8; }
 .secondary:hover:not(:disabled) { background: #e2d8f6; }
-.side { background: var(--lavender); }
-.side p { margin: 8px 0 18px; color: #52436c; line-height: 1.55; }
-.text-button { display: block; padding-inline: 0; color: var(--accent); background: transparent; text-decoration: underline; text-underline-offset: 3px; }
-.paper { position: relative; width: 58px; height: 67px; border: 2px solid #6549a7; border-radius: 7px; margin: 0 0 22px 6px; padding: 13px 10px; background: #f8f4ff; transform: rotate(-8deg); box-shadow: 3px 5px 8px #58409932; }
-.paper span { height: 2px; display: block; margin-bottom: 7px; background: #9b87cb; border-radius: 1px; }
-.paper span:last-child { width: 60%; }
 footer { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 27px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 footer span:first-child { font-weight: 700; }
 .quiz-meta { font-size: .875rem; color: var(--muted); margin-bottom: 5px; }
@@ -75,9 +67,7 @@ legend { font-size: 1.15rem; font-weight: 650; margin-bottom: 12px; padding: 0; 
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 @media (max-width: 720px) {
   .shell { width: calc(100% - 32px); }
-  .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .intro { padding: 42px 0 27px; }
-  .desk, .side { padding: 18px; }
+  .desk { padding: 18px; }
   .desktop-break { display: none; }
-  .paper { display: none; }
 }
