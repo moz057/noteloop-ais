@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Turn lecture notes into practice quizzes and review your answers.">
+  <meta name="description" content="Turn lecture notes or slides into practice quizzes and review your answers.">
   <title>Noteloop · Study quiz builder</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
@@ -17,8 +17,8 @@
   </header>
   <main class="shell study">
     <section class="intro">
-      <h1>Put your notes<br class="desktop-break"> to the test.</h1>
-      <p>Turn your lecture notes into five practice questions and see the reasoning behind each answer.</p>
+      <h1>Put your notes<br class="desktop-break"> to the test</h1>
+      <p>Turn your lecture notes or slides into a practice quiz and see the reasoning behind each answer.</p>
     </section>
     <section class="desk" aria-label="Practice workspace">
       <form id="builder">
@@ -27,14 +27,59 @@
           <span id="count">0 / 8,000</span>
         </div>
         <textarea id="notes" rows="8" maxlength="8000" aria-describedby="notes-hint" placeholder="Paste a section of your notes here…"></textarea>
-        <p class="hint" id="notes-hint">Use 80–8,000 characters from one topic.</p>
-        <p id="setup" class="hint" hidden>Quiz generation is unavailable until Gemini is configured.</p>
+        <div id="attachment" class="attachment" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          <span class="attachment-name" id="attachment-name"></span>
+          <span class="attachment-size" id="attachment-size"></span>
+          <button class="quiet" id="remove-pdf" type="button">Remove</button>
+        </div>
+        <p class="hint" id="notes-hint">Use 80–8,000 characters from one topic, or load a .txt, .md or PDF file</p>
+        <p id="setup" class="hint" hidden>Quiz generation is unavailable until Gemini is configured</p>
+        <p id="file-status" class="hint" role="status" hidden></p>
+        <div class="settings">
+          <fieldset class="setting">
+            <legend>Questions</legend>
+            <div class="segmented">
+              <label><input type="radio" name="count" value="5" checked><span>5</span></label>
+              <label><input type="radio" name="count" value="10"><span>10</span></label>
+              <label><input type="radio" name="count" value="15"><span>15</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="setting">
+            <legend>Difficulty</legend>
+            <div class="segmented">
+              <label><input type="radio" name="difficulty" value="recall" checked><span>Recall</span></label>
+              <label><input type="radio" name="difficulty" value="apply"><span>Apply</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="setting setting-wide">
+            <legend>Question types</legend>
+            <div class="segmented">
+              <label><input type="checkbox" name="types" value="multiple_choice" checked><span>Multiple choice</span></label>
+              <label><input type="checkbox" name="types" value="true_false"><span>True or false</span></label>
+              <label><input type="checkbox" name="types" value="fill_blank"><span>Fill in the blank</span></label>
+            </div>
+          </fieldset>
+          <p class="hint setting-hint" id="settings-hint" aria-live="polite">Recall questions check facts, terms and definitions</p>
+        </div>
         <p id="error" class="error" role="alert" hidden></p>
         <div class="actions">
           <button class="primary" id="generate" type="submit">Generate quiz</button>
+          <button class="secondary with-icon" id="load-file" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+            Load notes file
+          </button>
+          <input id="file" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" hidden>
         </div>
       </form>
       <section id="quiz-panel" aria-label="Quiz" hidden></section>
+    </section>
+    <section id="recent" class="recent" aria-labelledby="recent-heading" hidden>
+      <div class="recent-heading">
+        <h2 id="recent-heading">Recent quizzes</h2>
+        <span>Saved in this browser only</span>
+      </div>
+      <ol id="recent-list" class="recent-list"></ol>
     </section>
     <footer><span>Noteloop</span><span>AI-generated quizzes can contain mistakes. Check answers against your notes.</span></footer>
   </main>

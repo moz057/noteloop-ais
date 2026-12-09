@@ -5,7 +5,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/quiz.js": {
-      "maxDuration": 75
+      "maxDuration": 120
     }
   },
   "headers": [
